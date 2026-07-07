@@ -1,0 +1,147 @@
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    background:#07131f;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    height:100vh;
+    overflow:hidden;
+}
+
+.scene{
+    animation:fadeIn 2s ease;
+}
+
+.rose{
+    position:relative;
+    width:220px;
+    height:400px;
+}
+
+.petal{
+    position:absolute;
+    width:90px;
+    height:110px;
+    background:#ff3b6f;
+    border-radius:50%;
+    top:60px;
+    left:65px;
+    transform-origin:bottom center;
+    opacity:0;
+}
+
+.p1{
+    animation:bloom1 3s forwards;
+}
+
+.p2{
+    animation:bloom2 3s .3s forwards;
+}
+
+.p3{
+    animation:bloom3 3s .6s forwards;
+}
+
+.p4{
+    animation:bloom4 3s .9s forwards;
+}
+
+.center{
+    position:absolute;
+    width:35px;
+    height:35px;
+    background:#b3003c;
+    border-radius:50%;
+    top:100px;
+    left:93px;
+    animation:appear 2s 1.4s forwards;
+    opacity:0;
+}
+
+.stem{
+    position:absolute;
+    width:8px;
+    height:220px;
+    background:#2bbd5d;
+    left:106px;
+    top:135px;
+    transform:scaleY(0);
+    transform-origin:top;
+    animation:growStem 2s 1s forwards;
+}
+
+.leaf{
+    position:absolute;
+    width:55px;
+    height:30px;
+    background:#32d66b;
+    border-radius:0 100% 0 100%;
+    opacity:0;
+}
+
+.left{
+    left:55px;
+    top:220px;
+    transform:rotate(-35deg);
+    animation:leafIn .8s 2.2s forwards;
+}
+
+.right{
+    left:110px;
+    top:260px;
+    transform:rotate(145deg);
+    animation:leafIn .8s 2.5s forwards;
+}
+
+@keyframes bloom1{
+    from{opacity:0;transform:scale(.2) rotate(0deg);}
+    to{opacity:1;transform:rotate(-35deg);}
+}
+
+@keyframes bloom2{
+    from{opacity:0;transform:scale(.2);}
+    to{opacity:1;transform:rotate(35deg);}
+}
+
+@keyframes bloom3{
+    from{opacity:0;transform:scale(.2);}
+    to{opacity:1;transform:translateY(-15px);}
+}
+
+@keyframes bloom4{
+    from{opacity:0;transform:scale(.2);}
+    to{opacity:1;transform:translateY(15px);}
+}
+
+@keyframes growStem{
+    to{
+        transform:scaleY(1);
+    }
+}
+
+@keyframes leafIn{
+    to{
+        opacity:1;
+        transform:scale(1) rotate(var(--r));
+    }
+}
+
+@keyframes appear{
+    to{
+        opacity:1;
+    }
+}
+
+@keyframes fadeIn{
+    from{
+        opacity:0;
+    }
+    to{
+        opacity:1;
+    }
+}
